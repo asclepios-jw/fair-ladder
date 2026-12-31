@@ -1,0 +1,17 @@
+@font-face{font-family:Body;src:url(fonts/Body-Regular.woff2);font-weight:400;font-display:swap}
+@font-face{font-family:Body;src:url(fonts/Body-Medium.woff2);font-weight:500;font-display:swap}
+@font-face{font-family:Body;src:url(fonts/Body-Bold.woff2);font-weight:700;font-display:swap}
+/* 바탕색이 곧 "공평한 확률"의 색이다(app.js의 FAIR와 같다) */
+:root{color-scheme:light;--fair:#f3a89b;--ink:#2a0c0a;--deep:#9c1021}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--fair);color:var(--ink);font:400 17px/1.7 Body,system-ui,sans-serif;overflow-x:clip;word-break:keep-all;overflow-wrap:break-word}
+header,main,#tab,footer{padding-inline:max(16px,calc((100vw - 1180px)/2))}header{padding-top:clamp(16px,2.4vw,30px)}h1{font:500 17px/1.4 Body,system-ui,sans-serif;margin:0 0 6px}#say{font:700 clamp(24px,3.5vw,42px)/1.25 Body,system-ui,sans-serif;margin:0;min-height:2.5em;max-width:24em;letter-spacing:-.015em;text-wrap:balance}
+main{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(270px,1fr);gap:20px 56px;padding-block:18px 44px;align-items:start}
+#top,#bot{display:grid;grid-auto-flow:column;grid-auto-columns:1fr}#cv{display:block;width:100%;height:clamp(340px,56vh,560px)}
+button{font:500 16px/1.3 Body,system-ui,sans-serif;min-height:44px;padding:8px 14px;border:2px solid var(--ink);border-radius:999px;background:transparent;color:var(--ink);cursor:pointer}button.main{background:var(--ink);color:#fff}:focus-visible{outline:3px solid #0b4fa0;outline-offset:2px}
+#top button,#bot button{border:0;border-radius:4px;padding:4px 0;min-height:48px;font-weight:700;font-size:clamp(15px,1.9vw,24px);font-variant-numeric:tabular-nums;letter-spacing:-.03em}#top button[aria-pressed=true]{background:var(--ink);color:#fff}#bot button{font-size:18px}#bot span{display:inline-block;padding:2px 12px;border-radius:999px;background:var(--deep);color:#fff}#ends{margin:8px 0 0;font-size:16px}
+#ctl label,#ctl .row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-weight:500}#ctl .row{margin-bottom:14px}#ctl b{font-size:30px;line-height:1.2;font-variant-numeric:tabular-nums}#less,#more{width:48px;padding:0;font-size:22px}#nv{min-width:2.4em;text-align:center}input[type=range]{width:100%;height:44px;accent-color:var(--ink);margin:0}#need{margin:4px 0 14px;font-weight:500}#res{margin:6px 0 16px;min-height:3.4em}
+#key{display:grid;grid-template-columns:1fr 1fr 1fr;font-size:15px}#key i{grid-column:1/-1;height:16px;background:linear-gradient(90deg,#fff,var(--fair) 50%,var(--deep))}#key span:nth-of-type(2){text-align:center}#key span:nth-of-type(3){text-align:right}
+#tab{background:#fff;padding-block:34px 40px;display:grid;grid-template-columns:1.1fr 1fr;gap:28px 64px}h2{font:700 22px/1.4 Body,system-ui,sans-serif;margin:0 0 10px}#tab>h2{grid-column:1/-1;margin:0 0 -14px}.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,td{text-align:right;padding:7px 8px;border-bottom:1px solid #e7b9b1}th:first-child,td:first-child{text-align:left}th{font-weight:500;font-size:15px}tr.on td{background:var(--fair);font-weight:700}p{margin:0 0 18px;max-width:38em}
+footer{background:var(--ink);color:#fdeeea;padding-block:30px 44px}
+@media(max-width:820px){main,#tab{grid-template-columns:1fr}#tab>h2{margin:0}}
