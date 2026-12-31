@@ -9,4 +9,8 @@ const rng = s => () => { s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15,
 const rungs = (n, k, seed) => { const r = rng(seed); return Array.from({ length: k }, () => Math.floor(r() * (n - 1))); };
 // 위에서 i번 줄로 출발해 지나는 자리들. R[0]이 맨 위 가로줄
 function walk(R, i) { const P = [i]; for (const g of R) { if (g === i) i++; else if (g === i - 1) i--; P.push(i); } return P; }
-if (typeof module !== 'undefined') module.exports = { climb, times, need, rungs, walk, rng };
+// 공평한 규칙: k번째 사람을 앞의 k-1명 사이에 끼워 넣듯, 정해진 자리마다 확률을 달리해 긋는다. 왼쪽에서 j번째(0부터) 틈은 (j+1)/(j+2)
+const slots = n => { const S = []; for (let k = 1; k < n; k++) for (let j = k - 1; j >= 0; j--) S.push({ j, p: (j + 1) / (j + 2) }); return S; };
+const fairRungs = (n, seed) => { const r = rng(seed); return slots(n).map(s => r() < s.p ? s.j : -9); }; // -9는 긋지 않은 자리
+function climbFair(n, goal) { let p = Array(n).fill(0); p[goal] = 1; const L = [p]; for (const { j, p: w } of slots(n).reverse()) { const q = p.slice(); q[j] = (1 - w) * p[j] + w * p[j + 1]; q[j + 1] = (1 - w) * p[j + 1] + w * p[j]; L.push(p = q); } return L; }
+if (typeof module !== 'undefined') module.exports = { climb, times, need, rungs, walk, rng, slots, fairRungs, climbFair };

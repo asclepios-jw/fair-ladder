@@ -12,16 +12,18 @@
   <section id="board"><div id="top" role="group" aria-label="출발할 자리"></div><canvas id="cv" role="img" aria-labelledby="say"></canvas><div id="bot" role="group" aria-label="꽝을 둘 자리"></div><p id="ends">위는 자리마다 꽝에 걸릴 확률입니다. 누르면 그 자리에서 내려갑니다. 꽝은 아래를 눌러 옮깁니다.</p></section>
   <section id="ctl">
     <div class="row"><span id="nl">사람</span><button type="button" id="less" aria-label="한 명 줄이기">−</button><b id="nv" aria-live="polite"></b><button type="button" id="more" aria-label="한 명 늘리기">+</button></div>
-    <label for="k">가로줄 <b id="kv"></b></label><input type="range" id="k" min="0" max="60" step="1">
+    <div id="rule" role="group" aria-label="긋는 법"><button type="button" data-r="any">아무렇게나 긋기</button><button type="button" data-r="fair">공평한 규칙</button></div>
+    <div id="ks"><label for="k">가로줄 <b id="kv"></b></label><input type="range" id="k" min="0" max="60" step="1"></div>
     <p id="need"></p>
     <div class="row"><button type="button" id="fix" class="main"></button><button type="button" id="again">가로줄 다시 긋기</button></div>
+    <div id="how" hidden><p>점선까지가 정해진 자리입니다. 위에서부터 한 자리씩, 쪽지를 뽑아 그을지 정합니다.</p><ul id="steps"></ul></div>
     <p id="res" aria-live="polite">바탕색이 "공평한 확률"의 색입니다. 사다리 꼭대기가 바탕과 같은 색이면 공평합니다.</p>
     <div id="key" aria-hidden="true"><i></i><span>안 걸림</span><span>공평</span><span>꼭 걸림</span></div>
   </section>
 </main>
 <section id="tab"><h2>몇 개를 그어야 하나</h2><div class="scroll"><table><thead><tr><th>사람</th><th>2배 아래</th><th>1.5배 아래</th><th>1.2배 아래</th></tr></thead><tbody id="tb"></tbody></table></div>
-  <div><h2>줄을 다 긋기 싫다면</h2><p>모두 출발할 자리를 고른 뒤에 꽝의 자리를 제비로 뽑으십시오. 꽝이 어느 자리든 똑같이 뽑힌다면 가로줄이 몇 개든 공평합니다. 치우치는 까닭은 꽝이 어디 있는지 보고 자리를 고르기 때문입니다.</p><h2>두 사람은 안 됩니다</h2><p>세로줄이 둘이면 가로줄을 지날 때마다 자리가 바뀝니다. 짝수면 바로 아래, 홀수면 반대쪽으로 정해져 있어서 아무리 많이 그어도 공평해지지 않습니다.</p></div></section>
-<footer><h2>어떻게 셈했나요</h2><p>가로줄 하나하나가 모든 틈에 똑같은 확률로 놓인다고 보았습니다. 꽝에서 거꾸로 올라가며 가로줄을 지날 때마다 확률이 옆줄로 섞이는 정도를 셈합니다. 다섯 명으로 20만 번 직접 사다리를 타 본 결과와 0.5%p 안에서 같았습니다.</p><p>손으로 그을 때는 한쪽에 몰아 긋거나 고르게 나눠 긋는 버릇이 있어서 실제 확률은 이 값과 다를 수 있습니다. 표는 꽝이 가장 나쁜 자리에 있어도, 가장 잘 걸리는 사람이 가장 안 걸리는 사람의 몇 배를 넘지 않게 하는 가로줄 수입니다.</p></footer>
+  <div><h2>적게 긋고도 공평하게</h2><p>"공평한 규칙"은 정해진 자리마다 확률을 달리해 긋습니다. 새 사람을 앞 사람들 사이의 아무 자리에나 끼워 넣는 것과 같은 셈이라, 모든 순서가 정확히 같은 확률로 나옵니다. 다섯 명이면 평균 6.3개입니다.</p><p>규칙이 번거로우면, 모두 출발할 자리를 고른 뒤에 꽝의 자리를 제비로 뽑으십시오. 꽝이 어느 자리든 똑같이 뽑힌다면 가로줄이 몇 개든 공평합니다. 치우치는 까닭은 꽝이 어디 있는지 보고 자리를 고르기 때문입니다.</p><h2>두 사람은 동전으로</h2><p>세로줄이 둘이면 가로줄을 지날 때마다 자리가 바뀝니다. 짝수면 바로 아래, 홀수면 반대쪽으로 정해져 있어서 아무리 많이 그어도 공평해지지 않습니다. 가로줄 하나를 그을지 말지 동전으로 정하면 공평합니다.</p></div></section>
+<footer><h2>어떻게 셈했나요</h2><p>가로줄 하나하나가 모든 틈에 똑같은 확률로 놓인다고 보았습니다. 꽝에서 거꾸로 올라가며 가로줄을 지날 때마다 확률이 옆줄로 섞이는 정도를 셈합니다. 다섯 명으로 20만 번 직접 사다리를 타 본 결과와 0.5%p 안에서 같았습니다.</p><p>아무렇게나 그을 때도 사람은 한쪽에 몰아 긋거나 고르게 나눠 긋는 버릇이 있어서 실제 확률은 이 값과 다를 수 있습니다. 표는 꽝이 가장 나쁜 자리에 있어도, 가장 잘 걸리는 사람이 가장 안 걸리는 사람의 몇 배를 넘지 않게 하는 가로줄 수입니다.</p></footer>
 <script src="ladder.js"></script><script src="app.js"></script>
 </body>
 </html>
