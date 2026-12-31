@@ -7,9 +7,10 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header><h1>사다리는 공평한가</h1><p id="say" aria-live="polite"></p></header>
+<header><div id="mode" role="group" aria-label="무엇을 할까"><button type="button" data-m="see">확률 보기</button><button type="button" data-m="use">실제로 쓰기</button></div><h1>사다리는 공평한가</h1><p id="say" aria-live="polite"></p></header>
 <main>
   <section id="board"><div id="top" role="group" aria-label="출발할 자리"></div><canvas id="cv" role="img" aria-labelledby="say"></canvas><div id="bot" role="group" aria-label="꽝을 둘 자리"></div><p id="ends">위는 자리마다 꽝에 걸릴 확률입니다. 누르면 그 자리에서 내려갑니다. 꽝은 아래를 눌러 옮깁니다.</p></section>
+  <section id="use" hidden><h2>실제로 쓰기</h2><label for="ppl">이름 (쉼표나 줄바꿈으로 나눔)</label><textarea id="ppl" rows="2" maxlength="300">가람, 나래, 다솔, 라온, 마루</textarea><label for="prz">걸린 것 (모자라면 빈칸은 "통과")</label><textarea id="prz" rows="2" maxlength="300">커피 사기, 설거지</textarea><p id="um"></p><div class="row"><button type="button" id="cast" class="main">공평한 사다리 새로 긋기</button><button type="button" id="open">모두 공개</button></div><ul id="out" aria-live="polite"></ul></section>
   <section id="ctl">
     <div class="row"><span id="nl">사람</span><button type="button" id="less" aria-label="한 명 줄이기">−</button><b id="nv" aria-live="polite"></b><button type="button" id="more" aria-label="한 명 늘리기">+</button></div>
     <div id="rule" role="group" aria-label="긋는 법"><button type="button" data-r="any">아무렇게나 긋기</button><button type="button" data-r="fair">공평한 규칙</button></div>
